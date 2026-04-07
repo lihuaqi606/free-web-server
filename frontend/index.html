@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>前后端部署成功</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 40px; }
+      .ok { color: #0a7f2e; }
+      .box { border: 1px solid #ddd; border-radius: 8px; padding: 16px; max-width: 700px; }
+      code { background: #f5f5f5; padding: 2px 4px; border-radius: 4px; }
+    </style>
+  </head>
+  <body>
+    <div class="box">
+      <h1>Cloudflare Pages 前端</h1>
+      <p>后端接口：<code id="apiPath"></code></p>
+      <p id="status">正在检测后端状态...</p>
+    </div>
+    <script>
+      // 部署后把这里改成你的 Render 后端地址
+      const BACKEND_BASE_URL = 'https://your-backend-name.onrender.com';
+      const healthUrl = `${BACKEND_BASE_URL}/api/health`;
+      document.getElementById('apiPath').textContent = healthUrl;
+
+      fetch(healthUrl)
+        .then(r => r.json())
+        .then(d => {
+          document.getElementById('status').innerHTML =
+            '<span class="ok">后端正常：</span>' + JSON.stringify(d);
+        })
+        .catch(e => {
+          document.getElementById('status').textContent = '后端异常: ' + e;
+        });
+    </script>
+  </body>
+</html>
